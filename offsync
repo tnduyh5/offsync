@@ -22,8 +22,8 @@ USAGE
   offsync init                     configure remote + roots (interactive)
   offsync add <repo|path>...       offload repo(s): initial copy + continuous sync
   offsync add --all                offload every git repo under the local root
-  offsync go [repo]                open persistent tmux session on the remote
-                                   (no arg: list remote tmux sessions)
+  offsync go [repo] [name]         open persistent tmux session on the remote
+                                   (no arg: list; extra name = parallel session)
   offsync ls                       sync status + remote tmux sessions
   offsync pause <repo>             pause syncing for a repo
   offsync resume <repo>            resume syncing for a repo
@@ -191,7 +191,9 @@ cmd_go() {
   fi
   local NAME LOCAL_DIR REMOTE_DIR
   resolve_repo "$1"
-  exec ssh -t "$REMOTE" "tmux new-session -A -s '$(slug "$NAME")' -c '$REMOTE_DIR'"
+  local s; s="$(slug "$NAME")"
+  [ $# -ge 2 ] && s="$s-$(slug "$2")"
+  exec ssh -t "$REMOTE" "tmux new-session -A -s '$s' -c '$REMOTE_DIR'"
 }
 
 cmd_ls() {

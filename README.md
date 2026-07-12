@@ -51,7 +51,7 @@ sessions keep running on the remote; the mirror catches up when you're back.
 | `offsync init` | Interactive setup, writes `~/.config/offsync/config` |
 | `offsync add <repo\|path>...` | Offload repo(s). Accepts names under the local root, or any path |
 | `offsync add --all` | Offload every git repo under the local root |
-| `offsync go [repo]` | Attach a persistent tmux session on the remote (no arg: list) |
+| `offsync go [repo] [name]` | Attach a persistent tmux session on the remote (no arg: list; extra name = parallel session) |
 | `offsync ls` | Sync status of all offloaded repos + remote tmux sessions |
 | `offsync pause` / `resume <repo>` | Temporarily stop / restart syncing |
 | `offsync rm <repo> [--purge]` | Stop syncing; `--purge` also deletes the remote copy |
